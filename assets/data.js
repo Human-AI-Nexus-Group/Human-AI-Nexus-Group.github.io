@@ -5,7 +5,7 @@
 window.AREAS = {
   // role = the lab's framing (shown small); name = the CS-facing title (shown large, used in filters)
   sim:  { n: "01", role: "AI as Simulator", name: "Human & Social Simulation with LLMs",
-          q: "Can LLM agents faithfully reproduce how individuals and societies think, believe, and react?",
+          q: "Can AI agents faithfully reproduce how individuals and societies think, believe, and react?",
           d: "We build benchmarks and methods for LLM-based simulation of people, from individual-level reasoning and personality to community worldviews and collective belief, and measure precisely where simulated behavior diverges from real human data." },
   work: { n: "02", role: "AI as Collaborator", name: "Human-Agent Collaboration",
           q: "How should AI agents work alongside people on long-horizon, real-world tasks?",
