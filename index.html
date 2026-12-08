@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human-AI Nexus Group | Northeastern University</title>
+<meta name="description" content="The Human-AI Nexus Group at Northeastern University studies how people and AI collaborate, communicate, and organize.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body>
+<div id="head"></div>
+<script src="assets/site.js"></script>
+<main>
+<div class="hero"><div class="wrap">
+  <span class="kicker">Khoury College of Computer Sciences · Northeastern University</span>
+  <h1>LLM agents that <i>simulate, collaborate with, and connect</i> people.</h1>
+  <p>We are an NLP and human-AI interaction group. We build LLM agents, benchmarks, and interactive systems, and test them against real human behavior, drawing on computational social science to ask what these systems do to how people work and communicate.</p>
+</div></div>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>Research areas</h2><a href="research.html">All research →</a></div>
+  <ol class="areas" id="areas"></ol>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>Selected work</h2><a href="publications.html">All publications →</a></div>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>News</h2></div>
+  <ul class="news" id="news"></ul>
+</div></section>
+</main>
+<script>
+document.getElementById("areas").innerHTML=["sim","work","comm","eval"].map(k=>{const a=AREAS[k];return '<li><a href="research.html#'+k+'"><span class="num">'+a.n+'</span><div><span class="role">'+a.role+'</span><h3>'+a.name+'</h3></div><p>'+a.q+'</p><span class="arr">→</span></a></li>'}).join("");
+document.getElementById("feat").innerHTML=PUBS.filter(p=>p.featured).map(p=>'<a href="'+(p.links.website||p.links.paper)+'"><div class="v">'+p.venue+'</div><div class="t">'+p.title+'</div></a>').join("");
+document.getElementById("news").innerHTML=NEWS.map(n=>'<li><span>'+n[0]+'</span><div>'+n[1]+'</div></li>').join("");
+</script>
+<div id="foot"></div>
+</body>
+</html>

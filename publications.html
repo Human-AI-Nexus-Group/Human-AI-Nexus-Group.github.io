@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications | Human-AI Nexus Group</title>
+<meta name="description" content="The Human-AI Nexus Group at Northeastern University studies how people and AI collaborate, communicate, and organize.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body>
+<div id="head"></div>
+<script src="assets/site.js"></script>
+<main>
+<div class="page-title"><div class="wrap">
+  <span class="kicker">Publications</span>
+  <h1>Papers, preprints, and cases.</h1>
+  <p>* denotes equal contribution. See also <a href="https://scholar.google.com/citations?user=9qvTNQ4AAAAJ">Google Scholar</a>.</p>
+</div></div>
+<section style="border:0"><div class="wrap">
+  <div class="filters" id="filters"></div>
+  <div id="pubs"></div>
+</div></section>
+</main>
+<script>
+const keys=["all","sim","work","comm","eval","earlier"];
+let cur=new URLSearchParams(location.search).get("area")||"all";
+function draw(){
+  document.getElementById("filters").innerHTML=keys.map(k=>'<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+(k==="all"?"All":AREAS[k].name)+'</button>').join("");
+  const list=PUBS.filter(p=>cur==="all"||p.themes.includes(cur)).sort((a,b)=>b.year-a.year);
+  let html="",yr=null;
+  list.forEach(p=>{if(p.year!==yr){yr=p.year;html+='<div class="year">'+yr+'</div>'}html+=renderPub(p)});
+  document.getElementById("pubs").innerHTML=html;
+  document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;history.replaceState(null,"",cur==="all"?"publications.html":"?area="+cur);draw()});
+}
+draw();
+</script>
+<div id="foot"></div>
+</body>
+</html>

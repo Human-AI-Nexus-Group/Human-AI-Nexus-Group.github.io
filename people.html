@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People | Human-AI Nexus Group</title>
+<meta name="description" content="The Human-AI Nexus Group at Northeastern University studies how people and AI collaborate, communicate, and organize.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body>
+<div id="head"></div>
+<script src="assets/site.js"></script>
+<main>
+<div class="page-title"><div class="wrap">
+  <span class="kicker">People</span>
+  <h1>The group.</h1>
+</div></div>
+<section style="border:0"><div class="wrap">
+  <div class="pi">
+    <img src="assets/hang.png" alt="Hang Jiang">
+    <div>
+      <h3><a href="https://hjian42.github.io/">Hang Jiang</a></h3>
+      <div class="role">Principal Investigator · Assistant Professor, Supply Chain &amp; Information Management (D'Amore-McKim School of Business) and Computer Science (Khoury College of Computer Sciences)</div>
+      <p>Hang received a Ph.D. from the MIT Media Lab, an M.S. in Symbolic Systems from Stanford, and a B.S./B.A. in Computer Science and Linguistics from Emory. Before Northeastern, Hang was a postdoctoral researcher at the MIT-IBM Computing Research Lab, a research affiliate at Harvard's Institute for Quantitative Social Science, and a research affiliate at the MIT Center for Constructive Communication (CCC).</p>
+    </div>
+  </div>
+
+  <div class="sub">Ph.D. Students</div>
+  <div class="people" id="phd"></div>
+  <div class="sub">Research Students</div>
+  <div class="people" id="rs"></div>
+  <div class="sub">Alumni &amp; Former Mentees</div>
+  <ul class="alumni" id="alumni"></ul>
+</div></section>
+</main>
+<script>
+const card=([n,r])=>'<div class="person"><h3>'+n+'</h3><small>'+r+'</small></div>';
+document.getElementById("phd").innerHTML=[["Xinyi Liu","Ph.D. in Computer Science, Northeastern · 2026–"]].map(card).join("");
+document.getElementById("rs").innerHTML=[
+ ["Zhenze Mo","M.S. in Computer Science, Northeastern"],["Yuxin Li","M.S. in Computer Science, Northeastern"],["Minglu Sun","M.S. in Computer Science, Northeastern"],
+ ["Jian Gao","M.S. in Computer Science, Northeastern"],["Tiantian Wang","M.S. in Computer Science, Northeastern"],["Jinbo Hu","M.S. in Computer Science, Northeastern"],
+ ["Mengxiang Wang","M.S. in Game &amp; Interactive Media Design, Northeastern"],["Zhuohan Deng","M.S. in Electrical Engineering, Tufts"],
+ ["Zihan Wu","B.S. in Philosophy, Northeastern"],["Hengle Yang","B.S. in Computer Science, Tufts"]].map(card).join("");
+document.getElementById("alumni").innerHTML=[
+ ["Xi Zhao","M.S. CS, Northeastern (2026)"],["Jiawei Zhu","M.S. CS, Northeastern (2026)"],["Yu Ye","M.S. CS, Northeastern (2026)"],
+ ["Yannis Zhu","B.S. CS, Wellesley → Cornell Tech, M.S. Connective Media"],["Yos Wagenmans","B.S. CS, MIT → Co-Founder, Amby Health (YC W25)"],
+ ["Nanxi Liu","B.S. CS, Wellesley → Tufts, M.S. Data Science"],["Savannah Liu","B.S. CS, MIT → Co-Founder, Glaze (YC S23)"],
+ ["Yining Hua","Harvard M.S. → Harvard, Ph.D. Epidemiology"],["Besty Tian","B.S. CS, MIT → Five Rings"],["Sejal Gupta","B.S. CS, MIT → MIT, MEng EECS"]
+].map(([n,r])=>'<li><b>'+n+'</b> <span>· '+r+'</span></li>').join("");
+</script>
+<div id="foot"></div>
+</body>
+</html>

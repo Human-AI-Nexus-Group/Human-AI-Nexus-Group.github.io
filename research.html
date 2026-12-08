@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Human-AI Nexus Group</title>
+<meta name="description" content="The Human-AI Nexus Group at Northeastern University studies how people and AI collaborate, communicate, and organize.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body>
+<div id="head"></div>
+<script src="assets/site.js"></script>
+<main>
+<div class="page-title"><div class="wrap">
+  <span class="kicker">Research</span>
+  <h1>Four roles for AI, studied with people.</h1>
+  <p>We work at the intersection of NLP, AI agents, and human-AI interaction. Each area asks how AI should behave in one role it plays with people, and how to measure whether it does.</p>
+</div></div>
+<div class="wrap" id="list"></div>
+<section style="border:0"><div class="wrap"><p class="support">Our work is supported in part by compute and annotation credits from OpenAI and Abaka AI.</p></div></section>
+</main>
+<script>
+document.getElementById("list").innerHTML=["sim","work","comm","eval"].map(k=>{const a=AREAS[k];
+  const pubs=PUBS.filter(p=>p.themes.includes(k)).sort((x,y)=>y.year-x.year).slice(0,5);
+  return '<div class="area" id="'+k+'"><div><div class="num">'+a.n+'</div><span class="role">'+a.role+'</span><h2>'+a.name+'</h2></div><div><p class="q">'+a.q+'</p><p class="d">'+a.d+'</p><span class="kicker">Selected papers</span>'+pubs.map(p=>renderPub(p,{tags:false})).join("")+'<p style="margin-top:16px"><a href="publications.html?area='+k+'">All papers in this area →</a></p></div></div>'}).join("");
+</script>
+<div id="foot"></div>
+</body>
+</html>
