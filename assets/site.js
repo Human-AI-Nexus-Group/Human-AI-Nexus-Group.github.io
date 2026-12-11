@@ -10,7 +10,7 @@
 
 window.renderPub=function(p,{tags=true}={}){
   const authors=(p.authors||"").replace(/Hang Jiang\*?/,m=>"<b>"+m+"</b>");
-  const order=["paper","code","website","demo","data","case","award"];
+  const order=["paper","poster","code","website","demo","data","case","award"];
   const L=p.links||{};
   const keys=Object.keys(L).sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
   const links=keys.length?'<span class="links">'+keys.map(k=>'<a href="'+L[k]+'">'+k+'</a>').join("")+'</span>':"";

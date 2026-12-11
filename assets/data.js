@@ -23,7 +23,6 @@ window.AREAS = {
 };
 
 window.PUBS = [
-  { id:"WP7", year:2026, type:"Preprint", themes:["eval"], authors:"Yibo Zhao, Ao Qu, Xuan Jiang, Jiahao Xu, Keane Ong, Hang Jiang, Zhaofeng Wu, Dingyi Zhuang, Yihong Tang, Kaichen Zhou, Jinhua Zhao, Paul Pu Liang", title:"ReactionBench: A Human-Anchored Benchmark for Modeling Reactions to Video", venue:"Preprint", links:{paper:"https://openreview.net/pdf?id=c2f8Fyeify"} },
   { id:"WP5", year:2026, type:"Preprint", themes:["sim","eval"], authors:"Chance Jiajie Li, Xuan Liu, Haoyang Shang, Xinkai Zou, Zhenze Mo, Cedegao E. Zhang, Hang Jiang", title:"Social Simulation Arena: A Prospective Benchmark for Social Simulation", venue:"Preprint", links:{paper:"https://doi.org/10.5281/zenodo.23140107", website:"https://social-simulation-arena.com", code:"https://github.com/Social-Atoms/social-sim-arena"} },
   { id:"WP1", year:2026, type:"Preprint", themes:["comm"], authors:"Hang Jiang, Nanxi Liu, Tiantian Wang, Cassandra Overney, Rukun Zhang, Artemisia Luk, Diyi Yang, Deb Roy, Jad Kabbara", title:"Lost in Translation: Investigating Systematic Discrepancies between Parallel English and Chinese Names of American Chinese Restaurants", venue:"Preprint", links:{paper:"https://arxiv.org/abs/2610.35191"} },
 
@@ -45,6 +44,7 @@ window.PUBS = [
   { id:"J2", year:2022, type:"Journal", themes:["earlier"], topics:["Language, Cognition & Variation"], authors:"Hang Jiang, Michael C. Frank, Vivek Kulkarni, Abdellah Fourtassi", title:"Exploring Patterns of Stability and Change in Caregivers' Word Usage Across Early Childhood", venue:"Cognitive Science 2022", links:{paper:"https://onlinelibrary.wiley.com/doi/10.1111/cogs.13177", code:"https://github.com/afourtassi/change"} },
   { id:"J1", year:2020, type:"Journal", themes:["earlier"], topics:["Multimodal & Representation Learning"], authors:"Sharon Zhou, Jiequan Zhang, Hang Jiang, Torbjörn Lundh, Andrew Ng", title:"Data Augmentation with Möbius Transformations", venue:"MLST 2020", links:{paper:"https://iopscience.iop.org/article/10.1088/2632-2153/abd615/pdf", code:"https://github.com/stanfordmlgroup/mobius"} },
 
+  { id:"W10", year:2026, type:"Workshop", themes:["eval"], authors:"Yibo Zhao, Ao Qu, Xuan Jiang, Jiahao Xu, Keane Ong, Hang Jiang, Zhaofeng Wu, Dingyi Zhuang, Yihong Tang, Kaichen Zhou, Jinhua Zhao, Paul Pu Liang", title:"ReactionBench: A Human-Anchored Benchmark for Modeling Reactions to Video", venue:"Workshop on Evaluation of Interactive Agents @ NeurIPS 2026", links:{paper:"https://openreview.net/pdf?id=c2f8Fyeify", poster:"https://neurips.cc/virtual/2026/loc/atlanta/166898"} },
   { id:"W9", year:2027, type:"Workshop", themes:["eval"], authors:"Zhenze Mo, Hang Jiang", title:"Can Self-Improvement Improve Everywhere? What Fails First When Ground Truth Runs Out", venue:"Trust4RSI-Agent Workshop @ AAAI 2027", links:{} },
   { id:"W8", year:2026, type:"Workshop", themes:["work","eval"], topics:["AI for Work"], authors:"Jian Gao, Hang Jiang", title:"When Hiring Becomes Agent-Mediated: Evaluating Access and Recurrence in Two-Agent Résumé Screening", venue:"REALM Workshop @ EMNLP 2026", links:{paper:"https://aclanthology.org/2026.realm-1.44/"} },
   { id:"W7", date:"2026-10-10", year:2026, type:"Workshop", themes:["comm"], featured:true, authors:"Hang Jiang, Yuanxin Zhu, Diyi Yang, Yoon Kim, Deb Roy, Jad Kabbara", title:"FaciliTrain: Practicing Facilitation Skills through AI-Simulated Group Dialogue", venue:"CSCW 2026 Companion", links:{paper:"https://dl.acm.org/doi/10.1145/3785651.3831566"} },
@@ -59,6 +59,7 @@ window.PUBS = [
 ];
 
 window.NEWS = [
+  ["Dec 2026", "<em>ReactionBench</em> accepted to the Workshop on Evaluation of Interactive Agents @ NeurIPS 2026."],
   ["Dec 2026", "<em>Can Self-Improvement Improve Everywhere?</em> accepted to the Trust4RSI-Agent Workshop @ AAAI 2027."],
   ["Dec 2026", "<em>Knowing Is Not Telling</em> accepted to EACL Findings 2027."],
   ["Fall 2026", "<em>HugAgent</em> accepted to EMNLP 2026 as an oral presentation."],
