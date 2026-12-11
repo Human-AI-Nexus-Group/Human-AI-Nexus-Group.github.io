@@ -9,8 +9,11 @@
 })();
 
 window.renderPub=function(p,{tags=true}={}){
-  const authors=p.authors.replace(/Hang Jiang\*?/,m=>"<b>"+m+"</b>");
-  const links=Object.entries(p.links||{}).map(([k,u])=>'<a href="'+u+'">'+k+'</a>').join("");
+  const authors=(p.authors||"").replace(/Hang Jiang\*?/,m=>"<b>"+m+"</b>");
+  const order=["paper","code","website","demo","data","case","award"];
+  const L=p.links||{};
+  const keys=Object.keys(L).sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
+  const links=keys.length?'<span class="links">'+keys.map(k=>'<a href="'+L[k]+'">'+k+'</a>').join("")+'</span>':"";
   const tg=tags?p.themes.filter(t=>t!=="earlier").map(t=>'<span class="tag">'+AREAS[t].name+'</span>').join(""):"";
-  return '<div class="pub"><div class="t">'+p.title+(p.award?'<span class="badge">'+p.award+'</span>':'')+'</div><div class="a">'+authors+'</div><div class="v"><strong>'+p.venue+'</strong> <span class="links">'+links+'</span></div>'+(tg?'<div class="tags">'+tg+'</div>':'')+'</div>';
+  return '<div class="pub"><div class="t">'+p.title+(p.award?'<span class="badge">'+p.award+'</span>':'')+'</div>'+(authors?'<div class="a">'+authors+'</div>':'')+'<div class="v"><strong>'+p.venue+'</strong>'+links+'</div>'+(tg?'<div class="tags">'+tg+'</div>':'')+'</div>';
 };

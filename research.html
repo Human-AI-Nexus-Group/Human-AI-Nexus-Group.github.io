@@ -18,11 +18,13 @@
   <span class="kicker">Research</span>
   <h1>Four roles for AI, studied with people.</h1>
   <p>We work at the intersection of NLP, AI agents, and human-AI interaction. Each area asks how AI should behave in one role it plays with people, and how to measure whether it does.</p>
+  <nav class="overview" id="overview" aria-label="Research areas"></nav>
 </div></div>
 <div class="wrap" id="list"></div>
 <section style="border:0"><div class="wrap"><p class="support">Our work is supported in part by compute and annotation credits from OpenAI and Abaka AI.</p></div></section>
 </main>
 <script>
+document.getElementById("overview").innerHTML=["sim","work","comm","eval"].map(k=>{const a=AREAS[k];return '<a href="#'+k+'"><span class="num">'+a.n+'</span><span class="role">'+a.role+'</span><h3>'+a.name+'</h3><p>'+a.q+'</p></a>'}).join("");
 document.getElementById("list").innerHTML=["sim","work","comm","eval"].map(k=>{const a=AREAS[k];
   const pubs=PUBS.filter(p=>p.themes.includes(k)).sort((x,y)=>y.year-x.year).slice(0,5);
   return '<div class="area" id="'+k+'"><div><div class="num">'+a.n+'</div><span class="role">'+a.role+'</span><h2>'+a.name+'</h2></div><div><p class="q">'+a.q+'</p><p class="d">'+a.d+'</p><span class="kicker">Selected papers</span>'+pubs.map(p=>renderPub(p,{tags:false})).join("")+'<p style="margin-top:16px"><a href="publications.html?area='+k+'">All papers in this area →</a></p></div></div>'}).join("");
