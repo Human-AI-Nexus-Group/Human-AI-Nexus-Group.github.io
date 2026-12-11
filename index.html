@@ -37,7 +37,7 @@
 </main>
 <script>
 document.getElementById("areas").innerHTML=["sim","work","comm","eval"].map(k=>{const a=AREAS[k];return '<li><a href="research.html#'+k+'"><span class="num">'+a.n+'</span><div><span class="role">'+a.role+'</span><h3>'+a.name+'</h3></div><p>'+a.q+'</p><span class="arr">→</span></a></li>'}).join("");
-document.getElementById("feat").innerHTML=PUBS.filter(p=>p.featured).map(p=>'<a href="'+(p.links.website||p.links.paper)+'"><div class="v">'+p.venue+'</div><div class="t">'+p.title+'</div></a>').join("");
+document.getElementById("feat").innerHTML=PUBS.filter(p=>p.featured).sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year))).map(p=>'<a href="'+(p.links.website||p.links.paper)+'"><div class="v">'+p.venue+'</div><div class="t">'+p.title+'</div></a>').join("");
 document.getElementById("news").innerHTML=NEWS.map(n=>'<li><span>'+n[0]+'</span><div>'+n[1]+'</div></li>').join("");
 </script>
 <div id="foot"></div>
