@@ -42,7 +42,7 @@ window.PUBS = [
 
   { id:"J3", year:2022, type:"Journal", themes:["earlier"], topics:["AI for Healthcare", "Computational Social Science"], authors:"Yining Hua*, Hang Jiang*, Shixu Lin, Jie Yang, Joseph M. Plasek, David W. Bates, Li Zhou", title:"Exploring Time Trends and Public Opinions on COVID-19-related Therapeutics on Twitter", venue:"JAMIA 2022", links:{paper:"https://academic.oup.com/jamia/advance-article-abstract/doi/10.1093/jamia/ocac114/6625661", code:"https://github.com/ningkko/COVID-drug"} },
   { id:"J2", year:2022, type:"Journal", themes:["earlier"], topics:["Language, Cognition & Variation"], authors:"Hang Jiang, Michael C. Frank, Vivek Kulkarni, Abdellah Fourtassi", title:"Exploring Patterns of Stability and Change in Caregivers' Word Usage Across Early Childhood", venue:"Cognitive Science 2022", links:{paper:"https://onlinelibrary.wiley.com/doi/10.1111/cogs.13177", code:"https://github.com/afourtassi/change"} },
-  { id:"J1", year:2020, type:"Journal", themes:["earlier"], topics:["Multimodal & Representation Learning"], authors:"Sharon Zhou, Jiequan Zhang, Hang Jiang, Torbjörn Lundh, Andrew Ng", title:"Data Augmentation with Mobius Transformations", venue:"MLST 2020", links:{paper:"https://iopscience.iop.org/article/10.1088/2632-2153/abd615/pdf", code:"https://github.com/stanfordmlgroup/mobius"} },
+  { id:"J1", year:2020, type:"Journal", themes:["earlier"], topics:["Multimodal & Representation Learning"], authors:"Sharon Zhou, Jiequan Zhang, Hang Jiang, Torbjörn Lundh, Andrew Ng", title:"Data Augmentation with Möbius Transformations", venue:"MLST 2020", links:{paper:"https://iopscience.iop.org/article/10.1088/2632-2153/abd615/pdf", code:"https://github.com/stanfordmlgroup/mobius"} },
 
   { id:"W9", year:2027, type:"Workshop", themes:["eval"], authors:"Zhenze Mo, Hang Jiang", title:"Can Self-Improvement Improve Everywhere? What Fails First When Ground Truth Runs Out", venue:"Trust4RSI-Agent Workshop @ AAAI 2027", links:{} },
   { id:"W8", year:2026, type:"Workshop", themes:["work","eval"], topics:["AI for Work"], authors:"Jian Gao, Hang Jiang", title:"When Hiring Becomes Agent-Mediated: Evaluating Access and Recurrence in Two-Agent Résumé Screening", venue:"REALM Workshop @ EMNLP 2026", links:{paper:"https://aclanthology.org/2026.realm-1.44/"} },
@@ -58,6 +58,7 @@ window.PUBS = [
 ];
 
 window.NEWS = [
+  ["Dec 2026", "Zhenze Mo's paper <em>Can Self-Improvement Improve Everywhere?</em> accepted to the Trust4RSI-Agent Workshop @ AAAI 2027."],
   ["Dec 2026", "<em>Knowing Is Not Telling</em> (Minglu Sun) accepted to EACL Findings 2027."],
   ["Fall 2026", "<em>HugAgent</em> accepted to EMNLP 2026 as an oral presentation."],
   ["Fall 2026", "<em>χ-Bench</em> accepted to NeurIPS 2026; Jian Gao's agent-mediated hiring paper appears at REALM @ EMNLP 2026."],

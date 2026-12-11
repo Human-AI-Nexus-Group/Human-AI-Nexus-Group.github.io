@@ -136,3 +136,4 @@ section{padding:64px 0;border-bottom:1px solid var(--line)}
 .area h2{margin-top:4px}
 .people .person{border-top:1px solid var(--ink);padding-top:12px}
 .people{gap:24px 28px}
+.hero .kicker{line-height:1.6}
