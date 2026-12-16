@@ -28,28 +28,50 @@
     </div>
   </div>
 
-  <div class="sub">Ph.D. Students</div>
+  <h2 class="sub">Ph.D. Students</h2>
   <div class="people" id="phd"></div>
-  <div class="sub">Research Students</div>
+  <h2 class="sub">Research Students</h2>
   <div class="people" id="rs"></div>
-  <div class="sub">Alumni &amp; Former Mentees</div>
+  <h2 class="sub">Collaborators</h2>
+  <div class="people" id="collaborators"></div>
+  <h2 class="sub">Alumni &amp; Former Mentees</h2>
   <ul class="alumni" id="alumni"></ul>
 </div></section>
 </main>
 <script>
-const card=([n,r])=>'<div class="person"><h3>'+n+'</h3><small>'+r+'</small></div>';
-document.getElementById("phd").innerHTML=[["Xinyi Liu","Ph.D. in Computer Science, Northeastern · 2026–"]].map(card).join("");
+const headshot = (slug) => slug
+  ? `<img class="headshot" src="assets/headshots/${slug}.webp" alt="" width="72" height="72" loading="lazy" decoding="async">`
+  : "";
+const card = ([name, program, photo]) =>
+  `<div class="person">${headshot(photo)}<div><h3>${name}</h3><small>${program}</small></div></div>`;
+
+document.getElementById("phd").innerHTML=[
+ ["Xinyi Liu","Ph.D. in Computer Science, Northeastern · 2026–","xinyi-liu"]
+].map(card).join("");
 document.getElementById("rs").innerHTML=[
- ["Zhenze Mo","M.S. in Computer Science, Northeastern"],["Yuxin Li","M.S. in Computer Science, Northeastern"],["Minglu Sun","M.S. in Computer Science, Northeastern"],
- ["Jian Gao","M.S. in Computer Science, Northeastern"],["Tiantian Wang","M.S. in Computer Science, Northeastern"],["Jinbo Hu","M.S. in Computer Science, Northeastern"],
- ["Mengxiang Wang","M.S. in Game &amp; Interactive Media Design, Northeastern"],["Zhuohan Deng","M.S. in Electrical Engineering, Tufts"],
- ["Zihan Wu","B.S. in Philosophy, Northeastern"],["Hengle Yang","B.S. in Computer Science, Tufts"]].map(card).join("");
+ ["Zhenze Mo","M.S. in Computer Science, Northeastern","zhenze-mo"],
+ ["Yuxin (Max) Li","M.S. in Computer Science, Northeastern","yuxin-li"],
+ ["Minglu Sun","M.S. in Computer Science, Northeastern","minglu-sun"],
+ ["Jian Gao","M.S. in Computer Science, Northeastern","jian-gao"],
+ ["Jinbo Hu","M.S. in Computer Science, Northeastern"],
+ ["Mengxiang Wang","M.S. in Game Science and Design, Northeastern","mengxiang-wang"],
+ ["Zhuohan Deng","M.S. in Electrical Engineering, Tufts"],
+ ["Xian Li","M.Phil. in Internet of Things, HKUST","xian-li"],
+ ["Zihan Wu","B.S. in Philosophy, Northeastern"],
+ ["Hengle Yang","B.S. in Computer Science, Tufts"]
+].map(card).join("");
+document.getElementById("collaborators").innerHTML=[
+ ["Helen Chen","Ph.D. in Sociology, UT Austin","helen-chen"]
+].map(card).join("");
 document.getElementById("alumni").innerHTML=[
- ["Xi Zhao","M.S. CS, Northeastern (2026)"],["Jiawei Zhu","M.S. CS, Northeastern (2026)"],["Yu Ye","M.S. CS, Northeastern (2026) → MathWorks"],
+ ["Xi Zhao","M.S. CS, Northeastern (2026)","xi-zhao"],["Jiawei Zhu","M.S. CS, Northeastern (2026)"],
+ ["Yu Ye","M.S. CS, Northeastern (2026) → MathWorks","yu-ye"],["Tiantian Wang","M.S. CS, Northeastern (2026)","tiantian-wang"],
  ["Yannis Zhu","B.S. CS, Wellesley → Cornell Tech, M.S. Connective Media"],["Yos Wagenmans","B.S. CS, MIT → Co-Founder, Amby Health (YC W25)"],
  ["Nanxi Liu","B.S. CS, Wellesley → Tufts, M.S. Data Science"],["Savannah Liu","B.S. CS, MIT → Co-Founder, Glaze (YC S23)"],
  ["Yining Hua","Harvard M.S. → Harvard, Ph.D. Epidemiology"],["Besty Tian","B.S. CS, MIT → Five Rings"],["Sejal Gupta","B.S. CS, MIT → MIT, MEng EECS"]
-].map(([n,r])=>'<li><b>'+n+'</b> <span>· '+r+'</span></li>').join("");
+].map(([name, program, photo]) =>
+  `<li>${headshot(photo)}<div><b>${name}</b> <span>· ${program}</span></div></li>`
+).join("");
 </script>
 <div id="foot"></div>
 </body>
