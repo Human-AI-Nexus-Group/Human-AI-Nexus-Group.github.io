@@ -9,6 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/data.js"></script>
+<style>
+.headshot.initials{display:grid;place-items:center;color:var(--accent);font:500 24px var(--serif)}
+.alumni .headshot.initials{font-size:18px}
+.pi p + p{margin-top:12px}
+</style>
 </head>
 <body>
 <div id="head"></div>
@@ -24,7 +29,9 @@
     <div>
       <h3><a href="https://hjian42.github.io/">Hang Jiang</a></h3>
       <div class="role">Principal Investigator · Assistant Professor, Supply Chain &amp; Information Management (D'Amore-McKim School of Business) and Computer Science (Khoury College of Computer Sciences)</div>
-      <p>Hang received a Ph.D. from the MIT Media Lab, an M.S. in Symbolic Systems from Stanford, and a B.S./B.A. in Computer Science and Linguistics from Emory. Before Northeastern, Hang was a postdoctoral researcher at the MIT-IBM Computing Research Lab, a research affiliate at Harvard's Institute for Quantitative Social Science, and a research affiliate at the MIT Center for Constructive Communication (CCC).</p>
+      <p>Hang earned his Ph.D. at the MIT Media Lab and his M.S. in Symbolic Systems at Stanford University, where he was a member of the Stanford NLP Group. He holds a B.S. in Computer Science and a B.A. in Linguistics from Emory University.</p>
+      <p>He has been a research affiliate at Harvard’s Institute for Quantitative Social Science and MIT’s Center for Constructive Communication. Before joining Northeastern, he was a postdoctoral researcher at the MIT-IBM Watson AI Lab. He has also held research positions at the Allen Institute for AI, Google Research, IBM Research, Apple, and Educational Testing Service.</p>
+      <p>Read more on <a href="https://hjian42.github.io/">Hang’s personal website</a>.</p>
     </div>
   </div>
 
@@ -39,11 +46,15 @@
 </div></section>
 </main>
 <script>
-const headshot = (slug) => slug
+const initials = name => {
+  const parts = name.trim().split(/\s+/);
+  return (parts[0][0] + (parts.length > 1 ? parts.at(-1)[0] : "")).toUpperCase();
+};
+const headshot = (slug, name) => slug
   ? `<img class="headshot" src="assets/headshots/${slug}.webp" alt="" width="72" height="72" loading="lazy" decoding="async">`
-  : "";
+  : `<span class="headshot initials" aria-hidden="true">${initials(name)}</span>`;
 const card = ([name, program, photo]) =>
-  `<div class="person">${headshot(photo)}<div><h3>${name}</h3><small>${program}</small></div></div>`;
+  `<div class="person">${headshot(photo, name)}<div><h3>${name}</h3><small>${program}</small></div></div>`;
 
 document.getElementById("phd").innerHTML=[
  ["Xinyi Liu","Ph.D. in Computer Science, Northeastern · 2026–","xinyi-liu"]
@@ -54,14 +65,16 @@ document.getElementById("rs").innerHTML=[
  ["Minglu Sun","M.S. in Computer Science, Northeastern","minglu-sun"],
  ["Jian Gao","M.S. in Computer Science, Northeastern","jian-gao"],
  ["Jinbo Hu","M.S. in Computer Science, Northeastern"],
+ ["Boru Chen","M.S. in Computer Science, Northeastern"],
  ["Mengxiang Wang","M.S. in Game Science and Design, Northeastern","mengxiang-wang"],
- ["Zhuohan Deng","M.S. in Electrical Engineering, Tufts"],
- ["Xian Li","M.Phil. in Internet of Things, HKUST","xian-li"],
- ["Zihan Wu","B.S. in Philosophy, Northeastern"],
- ["Hengle Yang","B.S. in Computer Science, Tufts"]
+ ["Zihan Wu","B.S. in Philosophy, Northeastern"]
 ].map(card).join("");
 document.getElementById("collaborators").innerHTML=[
- ["Helen Chen","Ph.D. in Sociology, UT Austin","helen-chen"]
+ ["Helen Chen","Ph.D. in Sociology, UT Austin","helen-chen"],
+ ["Zhuohan Deng","M.S. in Electrical Engineering, Tufts"],
+ ["Xian Li","M.Phil. in Internet of Things, HKUST","xian-li"],
+ ["Hengle Yang","B.S. in Computer Science, Tufts"],
+ ["Chance Jiajie Li","M.S., MIT"]
 ].map(card).join("");
 document.getElementById("alumni").innerHTML=[
  ["Xi Zhao","M.S. CS, Northeastern (2026)","xi-zhao"],["Jiawei Zhu","M.S. CS, Northeastern (2026)"],
@@ -70,7 +83,7 @@ document.getElementById("alumni").innerHTML=[
  ["Nanxi Liu","B.S. CS, Wellesley → Tufts, M.S. Data Science"],["Savannah Liu","B.S. CS, MIT → Co-Founder, Glaze (YC S23)"],
  ["Yining Hua","Harvard M.S. → Harvard, Ph.D. Epidemiology"],["Besty Tian","B.S. CS, MIT → Five Rings"],["Sejal Gupta","B.S. CS, MIT → MIT, MEng EECS"]
 ].map(([name, program, photo]) =>
-  `<li>${headshot(photo)}<div><b>${name}</b> <span>· ${program}</span></div></li>`
+  `<li>${headshot(photo, name)}<div><b>${name}</b> <span>· ${program}</span></div></li>`
 ).join("");
 </script>
 <div id="foot"></div>
