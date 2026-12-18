@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=areas2"></script>
 </head>
 <body>
 <div id="head"></div>
@@ -25,12 +25,14 @@
 </div></section>
 </main>
 <script>
-const keys=["all","sim","work","comm","eval","earlier"];
+const keys=["all",...RESEARCH_KEYS,"earlier"];
 let cur=new URLSearchParams(location.search).get("area")||"all";
+if(cur==="comm") cur="work";
+if(!keys.includes(cur)&&cur!=="eval") cur="all";
 function draw(){
   document.getElementById("filters").innerHTML=keys.map(k=>'<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+(k==="all"?"All":AREAS[k].name)+'</button>').join("");
-  const list=PUBS.filter(p=>cur==="all"||p.themes.includes(cur)).sort((a,b)=>b.year-a.year);
-  let html="",yr=null;
+  const list=PUBS.filter(p=>cur==="all"||p.themes.includes(cur)||(cur==="eval"&&(p.topics||[]).includes("AI Evaluation & Benchmarks"))).sort((a,b)=>b.year-a.year);
+  let html=cur==="eval"?"<h2>AI Evaluation &amp; Benchmarks</h2>":"",yr=null;
   list.forEach(p=>{if(p.year!==yr){yr=p.year;html+='<div class="year">'+yr+'</div>'}html+=renderPub(p)});
   document.getElementById("pubs").innerHTML=html;
   document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;history.replaceState(null,"",cur==="all"?"publications.html":"?area="+cur);draw()});
